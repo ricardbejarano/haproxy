@@ -44,6 +44,7 @@ RUN make \
       -j"$(nproc)" \
       TARGET='linux-musl' \
       LDFLAGS='-static' \
+      BACKTRACE_LDFLAGS='' \
       USE_OPENSSL='1' SSL_INC='openssl/include' SSL_LIB='openssl/lib64' \
       USE_PCRE2='1' PCRE2_INC='pcre/include' PCRE2_LIB='pcre/lib' \
       USE_ZLIB='1' ZLIB_INC='zlib/include' ZLIB_LIB='zlib/lib'
