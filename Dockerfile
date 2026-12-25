@@ -35,7 +35,7 @@ FROM build-base AS build
 RUN apk add \
       ca-certificates
 WORKDIR /tmp/haproxy
-ADD --checksum=sha256:a3913d802e364dfe6be7d4ccea4b52960167b5a7060933a262b904b39242ec9f https://www.haproxy.org/download/3.5/src/haproxy-3.5.1.tar.gz /tmp/haproxy.tar.gz
+ADD --checksum=sha256:c20a9f99784f39ca0f198df0220db84ce6be2c80bed7d4cd17c5401c8992b9ea https://www.haproxy.org/download/3.5/src/haproxy-3.5.2.tar.gz /tmp/haproxy.tar.gz
 RUN tar -xzvf /tmp/haproxy.tar.gz --strip-components=1
 COPY --from=build-openssl /opt/openssl ./openssl
 COPY --from=build-pcre /opt/pcre ./pcre
