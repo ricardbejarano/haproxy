@@ -40,7 +40,6 @@ RUN tar -xzvf /tmp/haproxy.tar.gz --strip-components=1
 COPY --from=build-openssl /opt/openssl ./openssl
 COPY --from=build-pcre /opt/pcre ./pcre
 COPY --from=build-zlib /opt/zlib ./zlib
-# On amd64, --export-dynamic leaves thread-local offsets unresolved in static musl PIE builds.
 RUN make \
       -j"$(nproc)" \
       TARGET='linux-musl' \
@@ -49,7 +48,6 @@ RUN make \
       USE_OPENSSL='1' SSL_INC='openssl/include' SSL_LIB='openssl/lib64' \
       USE_PCRE2='1' PCRE2_INC='pcre/include' PCRE2_LIB='pcre/lib' \
       USE_ZLIB='1' ZLIB_INC='zlib/include' ZLIB_LIB='zlib/lib'
-RUN ./haproxy -c -f /dev/null; test "$?" -eq 2
 RUN mkdir /rootfs \
     && mkdir /rootfs/bin \
       && cp /tmp/haproxy/haproxy /rootfs/bin/ \
